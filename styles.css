@@ -1127,3 +1127,180 @@ img { max-width: 100%; height: auto; display: block; }
   padding: 6px;
   box-shadow: 0 4px 14px rgba(0,0,0,0.35);
 }
+
+/* ===== PROCESS HORIZONTAL SCROLLER ===== */
+.process-section {
+  background: var(--color-cream);
+  padding-bottom: 4rem;
+  overflow: hidden;
+}
+
+.process-heading {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.process-scroll-wrapper {
+  position: relative;
+}
+
+.process-scroll {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  padding: 0.5rem 1.5rem 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) rgba(0,0,0,0.06);
+}
+
+/* Slim gold scrollbar (Chrome / Edge / Safari) */
+.process-scroll::-webkit-scrollbar { height: 6px; }
+.process-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.06); border-radius: 10px; }
+.process-scroll::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 10px; }
+
+.process-frame {
+  flex: 0 0 auto;
+  width: 300px;
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: center;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid rgba(201, 169, 97, 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.process-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Desktop arrows */
+.process-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold);
+  background: rgba(31, 41, 51, 0.9);
+  color: var(--color-gold);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.process-arrow:hover { background: var(--color-gold); color: var(--color-dark); }
+.process-arrow-left { left: 10px; }
+.process-arrow-right { right: 10px; }
+
+/* Mobile: one full frame at a time, next one peeks in */
+@media (max-width: 700px) {
+  .process-heading { font-size: 1.6rem; margin-bottom: 1.8rem; }
+  .process-frame { width: 78vw; }
+  .process-scroll { gap: 0.9rem; padding: 0.5rem 1rem 1.2rem; }
+  .process-arrow { display: none; } /* swipe instead */
+}
+
+/* ===== LATEST WORK — HORIZONTAL SCROLLER ===== */
+.latest-work { overflow: hidden; }
+
+.work-scroll-wrapper { position: relative; }
+
+.work-grid {
+  display: flex;              /* overrides the old grid */
+  grid-template-columns: none;
+  gap: 1.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  padding: 0.5rem 1.5rem 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold) rgba(0,0,0,0.06);
+}
+
+.work-grid::-webkit-scrollbar { height: 6px; }
+.work-grid::-webkit-scrollbar-track { background: rgba(0,0,0,0.06); border-radius: 10px; }
+.work-grid::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 10px; }
+
+.work-item {
+  flex: 0 0 auto;
+  width: 300px;
+  scroll-snap-align: center;
+}
+
+/* Makes the photo fill the frame properly */
+.work-item-img-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* Desktop arrows */
+.work-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gold);
+  background: rgba(31, 41, 51, 0.9);
+  color: var(--color-gold);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.work-arrow:hover { background: var(--color-gold); color: var(--color-dark); }
+.work-arrow-left { left: 10px; }
+.work-arrow-right { right: 10px; }
+
+/* Mobile: one frame at a time, next peeks in */
+@media (max-width: 700px) {
+  .work-item { width: 78vw; }
+  .work-grid { gap: 0.9rem; padding: 0.5rem 1rem 1.2rem; }
+  .work-arrow { display: none; }
+
+  /* No hover on phones — keep the title visible */
+  .work-item-overlay { opacity: 1; }
+}
+
+/* ===== NEW DESIGNS / PRICE PENDING ===== */
+.price-pending {
+  color: var(--color-gold-dark) !important;
+  font-style: italic;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+}
+
+.img-new-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--color-gold);
+  color: var(--color-dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
