@@ -1,6 +1,6 @@
 /* =========================================================
    IMBALY FUNERAL HOME — MAIN SCRIPT
-   Includes Smart Search, Smooth Scroll & IFH Identification Numbers
+   55 catalogue items · IFH-43 to IFH-55 awaiting prices
    ========================================================= */
 
 // ===== LATEST WORK (Home Page) =====
@@ -13,7 +13,9 @@ const latestWork = [
   { title: "Luxury Estate Memorial", category: "Luxury", image: "images/home-work-06.jpg" }
 ];
 
-// ===== FULL CATALOG (42 items, sorted by price: lowest to highest) =====
+// ===== FULL CATALOG =====
+// IFH-01 to IFH-42 sorted by price (lowest to highest)
+// IFH-43 to IFH-55 = NEW designs, price still to be confirmed (leave price: "" until then)
 const catalogItems = [
   { id: 1, refId: "IFH-01", title: "Grave Construction 01", category: "standard", priceNum: 3500, price: "R3,500", description: "Basic grave construction and neat finishing.", image: "images/catalog-01.jpg" },
   { id: 2, refId: "IFH-02", title: "Grave Construction 02", category: "standard", priceNum: 7000, price: "R7,000", description: "Quality grave construction with durable materials.", image: "images/catalog-02.jpg" },
@@ -56,7 +58,24 @@ const catalogItems = [
   { id: 39, refId: "IFH-39", title: "Grave Construction 39", category: "luxury", priceNum: 52000, price: "R52,000", description: "Masterpiece luxury construction with exquisite detail.", image: "images/catalog-39.jpg" },
   { id: 40, refId: "IFH-40", title: "Grave Construction 40", category: "luxury", priceNum: 65000, price: "R65,000", description: "Ultimate luxury memorial with unparalleled craftsmanship.", image: "images/catalog-40.jpg" },
   { id: 41, refId: "IFH-41", title: "Grave Construction 41", category: "luxury", priceNum: 74000, price: "R74,000", description: "Bespoke luxury construction with premium finishing.", image: "images/catalog-41.jpg" },
-  { id: 42, refId: "IFH-42", title: "Grave Construction 42", category: "luxury", priceNum: 85000, price: "R85,000", description: "The pinnacle of luxury grave construction and design.", image: "images/catalog-42.jpg" }
+  { id: 42, refId: "IFH-42", title: "Grave Construction 42", category: "luxury", priceNum: 85000, price: "R85,000", description: "The pinnacle of luxury grave construction and design.", image: "images/catalog-42.jpg" },
+
+  // ===== NEW DESIGNS — PRICES PENDING =====
+  // When prices arrive: set priceNum (e.g. 20000), price (e.g. "R20,000")
+  // and change category to "standard" / "premium" / "luxury" to match the price tier.
+  { id: 43, refId: "IFH-43", title: "Grave Construction 43", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-43.jpg" },
+  { id: 44, refId: "IFH-44", title: "Grave Construction 44", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-44.jpg" },
+  { id: 45, refId: "IFH-45", title: "Grave Construction 45", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-45.jpg" },
+  { id: 46, refId: "IFH-46", title: "Grave Construction 46", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-46.jpg" },
+  { id: 47, refId: "IFH-47", title: "Grave Construction 47", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-47.jpg" },
+  { id: 48, refId: "IFH-48", title: "Grave Construction 48", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-48.jpg" },
+  { id: 49, refId: "IFH-49", title: "Grave Construction 49", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-49.jpg" },
+  { id: 50, refId: "IFH-50", title: "Grave Construction 50", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-50.jpg" },
+  { id: 51, refId: "IFH-51", title: "Grave Construction 51", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-51.jpg" },
+  { id: 52, refId: "IFH-52", title: "Grave Construction 52", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-52.jpg" },
+  { id: 53, refId: "IFH-53", title: "Grave Construction 53", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-53.jpg" },
+  { id: 54, refId: "IFH-54", title: "Grave Construction 54", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-54.jpg" },
+  { id: 55, refId: "IFH-55", title: "Grave Construction 55", category: "new", priceNum: null, price: "", description: "Newly completed grave construction. Price to be confirmed — please enquire on WhatsApp.", image: "images/catalog-55.jpg" }
 ];
 
 // ===== RENDER LATEST WORK =====
@@ -92,17 +111,16 @@ if (catalogGrid) {
       const matchesFilter = currentFilter === 'all' || item.category === currentFilter;
       const query = searchQuery.toLowerCase().trim();
       
-      // If search is empty, just apply the category filter
       if (query === '') return matchesFilter;
 
-      // SMART MATCHING: Remove spaces and hyphens so "ifh 1", "IFH-01", and "ifh01" all match!
+      // SMART MATCHING: "ifh 43", "IFH-43" and "ifh43" all match
       const cleanQuery = query.replace(/[\s-]/g, '');
       const cleanRefId = item.refId.toLowerCase().replace(/[\s-]/g, '');
       
       const matchesSearch = 
         cleanRefId.includes(cleanQuery) ||
         item.title.toLowerCase().includes(query) ||
-        item.price.toLowerCase().includes(query) ||
+        (item.price || '').toLowerCase().includes(query) ||
         item.description.toLowerCase().includes(query);
         
       return matchesFilter && matchesSearch;
@@ -117,17 +135,27 @@ if (catalogGrid) {
       const el = document.createElement('div');
       el.className = 'catalog-item';
       el.dataset.id = item.id;
-      const displayCategory = item.category.charAt(0).toUpperCase() + item.category.slice(1);
+
+      const displayCategory = item.category === 'new'
+        ? 'New Design'
+        : item.category.charAt(0).toUpperCase() + item.category.slice(1);
+
+      const priceHtml = item.price
+        ? `<p class="price">${item.price}</p>`
+        : `<p class="price price-pending">Price on request</p>`;
+
+      const newBadge = item.category === 'new' ? '<span class="img-new-badge">NEW</span>' : '';
       
       el.innerHTML = `
         <div class="catalog-item-img">
           <span class="img-ref-id">${item.refId}</span>
+          ${newBadge}
           ${item.image ? `<img src="${item.image}" alt="${item.title}" loading="lazy" />` : '<div class="image-placeholder">Image Coming Soon</div>'}
         </div>
         <div class="catalog-item-info">
           <p class="category">${displayCategory}</p>
           <h3>${item.title}</h3>
-          <p class="price">${item.price}</p>
+          ${priceHtml}
         </div>
       `;
       el.addEventListener('click', () => openModal(item));
@@ -135,16 +163,13 @@ if (catalogGrid) {
     });
   }
   
-  // Initial render
   renderCatalog();
 
-  // Search Input Listener with Smooth Scroll to "take you to the image"
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
       searchQuery = e.target.value;
       renderCatalog();
       
-      // Smooth scroll to the grid when user types, so it literally takes them to the results
       if (searchQuery.trim() !== '') {
         setTimeout(() => {
           catalogGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -153,14 +178,12 @@ if (catalogGrid) {
     });
   }
 
-  // Filter buttons
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       currentFilter = btn.dataset.filter;
       
-      // Clear search when a filter is clicked to avoid confusion
       if (searchInput) searchInput.value = '';
       searchQuery = '';
       
@@ -176,7 +199,10 @@ const modalWhatsAppBtn = document.getElementById('modalWhatsAppBtn');
 
 function openModal(item) {
   if (!modal) return;
-  const displayCategory = item.category.charAt(0).toUpperCase() + item.category.slice(1);
+
+  const displayCategory = item.category === 'new'
+    ? 'New Design'
+    : item.category.charAt(0).toUpperCase() + item.category.slice(1);
   
   if (item.image) {
     document.getElementById('modalImage').src = item.image;
@@ -189,11 +215,12 @@ function openModal(item) {
   document.getElementById('modalTitle').textContent = item.title;
   document.getElementById('modalCategory').textContent = displayCategory;
   document.getElementById('modalDescription').textContent = item.description;
-  document.getElementById('modalPrice').textContent = item.price;
+  document.getElementById('modalPrice').textContent = item.price || 'Price on request';
   
-  // Update WhatsApp link to include the specific ID
   if (modalWhatsAppBtn) {
-    const message = `Hello Mr Dlamini, I am interested in the tombstone with ID ${item.refId} (${item.title}) priced at ${item.price}. Could you please provide more information?`;
+    const message = item.price
+      ? `Hello Mr Dlamini, I am interested in the tombstone with ID ${item.refId} (${item.title}) priced at ${item.price}. Could you please provide more information?`
+      : `Hello Mr Dlamini, I am interested in the tombstone with ID ${item.refId} (${item.title}). Could you please send me the price and more information?`;
     modalWhatsAppBtn.href = `https://wa.me/27730129225?text=${encodeURIComponent(message)}`;
   }
   
@@ -229,3 +256,115 @@ window.addEventListener('scroll', () => {
     header.classList.remove('scrolled');
   }
 });
+
+// ===== PROCESS SCROLLER (Digging & Placing — 7 frames) =====
+const processTrack = document.getElementById('processTrack');
+const processPrev = document.getElementById('processPrev');
+const processNext = document.getElementById('processNext');
+
+if (processTrack) {
+  const getStep = () => {
+    const frame = processTrack.querySelector('.process-frame');
+    if (!frame) return 320;
+    const gap = parseFloat(getComputedStyle(processTrack).columnGap || getComputedStyle(processTrack).gap) || 20;
+    return frame.offsetWidth + gap;
+  };
+
+  const updateArrows = () => {
+    if (!processPrev || !processNext) return;
+    const maxScroll = processTrack.scrollWidth - processTrack.clientWidth - 2;
+    processPrev.style.opacity = processTrack.scrollLeft <= 2 ? '0.35' : '1';
+    processPrev.style.pointerEvents = processTrack.scrollLeft <= 2 ? 'none' : 'all';
+    processNext.style.opacity = processTrack.scrollLeft >= maxScroll ? '0.35' : '1';
+    processNext.style.pointerEvents = processTrack.scrollLeft >= maxScroll ? 'none' : 'all';
+  };
+
+  if (processPrev) processPrev.addEventListener('click', () => processTrack.scrollBy({ left: -getStep(), behavior: 'smooth' }));
+  if (processNext) processNext.addEventListener('click', () => processTrack.scrollBy({ left: getStep(), behavior: 'smooth' }));
+
+  processTrack.addEventListener('scroll', updateArrows);
+  window.addEventListener('resize', updateArrows);
+  window.addEventListener('load', updateArrows);
+  updateArrows();
+
+  let isDown = false, startX = 0, startScroll = 0;
+
+  processTrack.addEventListener('mousedown', (e) => {
+    isDown = true;
+    startX = e.pageX;
+    startScroll = processTrack.scrollLeft;
+    processTrack.style.cursor = 'grabbing';
+    processTrack.style.scrollBehavior = 'auto';
+  });
+
+  const stopDrag = () => {
+    isDown = false;
+    processTrack.style.cursor = '';
+    processTrack.style.scrollBehavior = 'smooth';
+  };
+
+  processTrack.addEventListener('mouseleave', stopDrag);
+  processTrack.addEventListener('mouseup', stopDrag);
+
+  processTrack.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    processTrack.scrollLeft = startScroll - (e.pageX - startX);
+  });
+}
+
+// ===== LATEST WORK SCROLLER (left to right) =====
+const workTrack = document.getElementById('latestWorkGrid');
+const workPrev = document.getElementById('workPrev');
+const workNext = document.getElementById('workNext');
+
+if (workTrack) {
+  const getWorkStep = () => {
+    const frame = workTrack.querySelector('.work-item');
+    if (!frame) return 320;
+    const gap = parseFloat(getComputedStyle(workTrack).columnGap || getComputedStyle(workTrack).gap) || 20;
+    return frame.offsetWidth + gap;
+  };
+
+  const updateWorkArrows = () => {
+    if (!workPrev || !workNext) return;
+    const maxScroll = workTrack.scrollWidth - workTrack.clientWidth - 2;
+    workPrev.style.opacity = workTrack.scrollLeft <= 2 ? '0.35' : '1';
+    workPrev.style.pointerEvents = workTrack.scrollLeft <= 2 ? 'none' : 'all';
+    workNext.style.opacity = workTrack.scrollLeft >= maxScroll ? '0.35' : '1';
+    workNext.style.pointerEvents = workTrack.scrollLeft >= maxScroll ? 'none' : 'all';
+  };
+
+  if (workPrev) workPrev.addEventListener('click', () => workTrack.scrollBy({ left: -getWorkStep(), behavior: 'smooth' }));
+  if (workNext) workNext.addEventListener('click', () => workTrack.scrollBy({ left: getWorkStep(), behavior: 'smooth' }));
+
+  workTrack.addEventListener('scroll', updateWorkArrows);
+  window.addEventListener('resize', updateWorkArrows);
+  window.addEventListener('load', updateWorkArrows);
+  updateWorkArrows();
+
+  let workDown = false, workStartX = 0, workStartScroll = 0;
+
+  workTrack.addEventListener('mousedown', (e) => {
+    workDown = true;
+    workStartX = e.pageX;
+    workStartScroll = workTrack.scrollLeft;
+    workTrack.style.cursor = 'grabbing';
+    workTrack.style.scrollBehavior = 'auto';
+  });
+
+  const stopWorkDrag = () => {
+    workDown = false;
+    workTrack.style.cursor = '';
+    workTrack.style.scrollBehavior = 'smooth';
+  };
+
+  workTrack.addEventListener('mouseleave', stopWorkDrag);
+  workTrack.addEventListener('mouseup', stopWorkDrag);
+
+  workTrack.addEventListener('mousemove', (e) => {
+    if (!workDown) return;
+    e.preventDefault();
+    workTrack.scrollLeft = workStartScroll - (e.pageX - workStartX);
+  });
+}
